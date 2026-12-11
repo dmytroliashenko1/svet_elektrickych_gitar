@@ -112,6 +112,7 @@ document.querySelectorAll('.side-link').forEach((link) => {
 const homePage = document.querySelector('#home-page');
 const encyclopediaPage = document.querySelector('#encyclopedia-page');
 const manufacturersPage = document.querySelector('#manufacturers-page');
+const contactPage = document.querySelector('#contact-page');
 
 function closeSidebarMenus() {
   document.querySelectorAll('.side-main-link').forEach((button) => {
@@ -127,12 +128,15 @@ function renderRoute() {
   const isManufacturers = window.location.hash === '#vyrobcovia';
   const isBeginners = window.location.hash === '#zaciatocnici';
   const isFindGuitar = isManufacturers || isBeginners;
+  const isContact = window.location.hash === '#kontakt';
   document.body.classList.toggle('encyclopedia-mode', isEncyclopedia);
   document.body.classList.toggle('manufacturers-mode', isFindGuitar);
   document.body.classList.toggle('beginners-mode', isBeginners);
+  document.body.classList.toggle('contact-mode', isContact);
   encyclopediaPage?.toggleAttribute('hidden', !isEncyclopedia);
   manufacturersPage?.toggleAttribute('hidden', !isFindGuitar);
-  homePage?.toggleAttribute('hidden', isEncyclopedia || isParts || isFindGuitar);
+  contactPage?.toggleAttribute('hidden', !isContact);
+  homePage?.toggleAttribute('hidden', isEncyclopedia || isParts || isFindGuitar || isContact);
 
   document.querySelectorAll('.side-link').forEach((link) => {
     let route = '#';
@@ -140,6 +144,7 @@ function renderRoute() {
     else if (isEncyclopedia) route = '#encyklopedia';
     else if (isFindGuitar) route = isBeginners ? '#zaciatocnici' : '#vyrobcovia';
     else if (isBeginners) route = '#zaciatocnici';
+    else if (isContact) route = '#kontakt';
     link.classList.toggle('active', link.getAttribute('href') === route);
   });
 
@@ -155,7 +160,7 @@ function renderRoute() {
     document.querySelector(`.side-main-link[data-section="${submenu?.dataset.submenu}"]`)?.setAttribute('aria-expanded', 'true');
   }
 
-  if (isEncyclopedia || isParts || isFindGuitar) {
+  if (isEncyclopedia || isParts || isFindGuitar || isContact) {
     if (isParts) {
       window.requestAnimationFrame(() => {
         document.querySelector('#encyclopedia-parts')?.scrollIntoView({ block: 'start' });
@@ -200,9 +205,77 @@ document.querySelectorAll('.side-sub-link').forEach((link) => {
   link.addEventListener('click', closeSidebarMenus);
 });
 
+const contactForm = document.querySelector('#contact-form');
+const contactConfirmation = document.querySelector('#contact-confirmation');
+const contactAnother = document.querySelector('#contact-another');
+
+function setContactFieldError(fieldId, message) {
+  const field = document.querySelector(fieldId);
+  const error = document.querySelector(`${fieldId}-error`);
+  if (!field || !error) return;
+
+  field.classList.toggle('is-invalid', Boolean(message));
+  field.setAttribute('aria-invalid', message ? 'true' : 'false');
+  error.textContent = message;
+}
+
+contactForm?.addEventListener('submit', (event) => {
+  event.preventDefault();
+
+  const nameField = contactForm.elements.name;
+  const emailField = contactForm.elements.email;
+  const messageField = contactForm.elements.message;
+
+  const nameMessage = nameField.value.trim() ? '' : 'Zadajte svoje meno a priezvisko.';
+  const emailValue = emailField.value.trim();
+  const emailMessage = !emailValue
+    ? 'Zadajte e-mailovú adresu.'
+    : emailField.validity.valid
+      ? ''
+      : 'Zadajte platnú e-mailovú adresu.';
+  const messageValue = messageField.value.trim();
+  const messageHint = messageValue ? '' : 'Napíšte svoju správu.';
+
+  setContactFieldError('#contact-name', nameMessage);
+  setContactFieldError('#contact-email', emailMessage);
+  setContactFieldError('#contact-message', messageHint);
+
+  if (nameMessage || emailMessage || messageHint) {
+    const firstInvalid = contactForm.querySelector('.is-invalid');
+    firstInvalid?.focus();
+    return;
+  }
+
+  contactForm.hidden = true;
+  contactConfirmation.hidden = false;
+  contactConfirmation.focus?.();
+});
+
+contactForm?.querySelectorAll('input, textarea').forEach((field) => {
+  field.addEventListener('input', () => {
+    if (field.value.trim()) {
+      setContactFieldError(`#${field.id}`, '');
+    }
+  });
+});
+
+contactAnother?.addEventListener('click', () => {
+  contactForm.reset();
+  contactForm.querySelectorAll('.is-invalid').forEach((field) => field.classList.remove('is-invalid'));
+  contactForm.querySelectorAll('[aria-invalid]').forEach((field) => field.setAttribute('aria-invalid', 'false'));
+  contactForm.querySelectorAll('.field-error').forEach((error) => { error.textContent = ''; });
+  contactConfirmation.hidden = true;
+  contactForm.hidden = false;
+  contactForm.elements.name.focus();
+});
+
 document.addEventListener('click', (event) => {
   if (!(event.target instanceof Element)) return;
   if (event.target.closest('.side-main-link')) return;
+
+  if (event.target.closest('.contact-nav-link') && mobileDrawerQuery.matches) {
+    closeDrawer();
+  }
 
   const openMenu = document.querySelector('.sidebar-submenu:not([hidden])');
   if (openMenu && !openMenu.contains(event.target)) {

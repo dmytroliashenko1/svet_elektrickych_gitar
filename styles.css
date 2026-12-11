@@ -496,6 +496,147 @@ body.encyclopedia-mode {
   line-height: 1.75;
 }
 
+.contact-section {
+  margin: 0 32px;
+  padding: 24px 0 32px;
+}
+
+.contact-card {
+  width: 100%;
+  max-width: 720px;
+  box-sizing: border-box;
+  display: grid;
+  gap: 18px;
+  padding: 28px;
+  border: 1px solid #e2e7ef;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 7px 18px rgba(29, 49, 82, 0.055);
+}
+
+.contact-field {
+  display: grid;
+  gap: 7px;
+}
+
+.contact-field label {
+  color: #132240;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.contact-field input,
+.contact-field select,
+.contact-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #dbe3ef;
+  border-radius: 10px;
+  background: #fff;
+  color: #132240;
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.contact-field input,
+.contact-field select {
+  height: 48px;
+  padding: 0 14px;
+}
+
+.contact-field textarea {
+  min-height: 132px;
+  resize: vertical;
+  padding: 12px 14px;
+}
+
+.contact-field input:focus,
+.contact-field select:focus,
+.contact-field textarea:focus {
+  border-color: #132240;
+  box-shadow: 0 0 0 3px rgba(19, 34, 64, 0.12);
+}
+
+.contact-field input.is-invalid,
+.contact-field textarea.is-invalid {
+  border-color: #b94a48;
+  box-shadow: 0 0 0 3px rgba(185, 74, 72, 0.10);
+}
+
+.field-error {
+  min-height: 16px;
+  color: #9f3432;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.contact-submit,
+.contact-confirmation button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 10px;
+  background: #132240;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.contact-submit {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.contact-submit:hover,
+.contact-submit:focus-visible,
+.contact-confirmation button:hover,
+.contact-confirmation button:focus-visible {
+  background: #1b3260;
+}
+
+.contact-confirmation {
+  width: 100%;
+  max-width: 720px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 28px;
+  border: 1px solid #dbe3ef;
+  border-radius: 16px;
+  background: #fff;
+  color: #132240;
+}
+
+.contact-confirmation[hidden] {
+  display: none;
+}
+
+.contact-confirmation strong {
+  display: block;
+  font-size: 16px;
+}
+
+.contact-confirmation p {
+  margin: 4px 0 0;
+  color: #465a7a;
+  font-size: 13px;
+}
+
+.contact-confirmation button {
+  min-width: 190px;
+  padding: 0 16px;
+}
+
 .shapes {
   margin: 0 32px;
   padding-top: 10px;
@@ -1058,6 +1199,10 @@ body.manufacturers-mode {
   --sidebar-width: 260px;
 }
 
+body.contact-mode {
+  --sidebar-width: 260px;
+}
+
 #manufacturers-page {
   padding-bottom: 32px;
 }
@@ -1556,7 +1701,8 @@ body.beginners-mode {
   }
   .back-link,
   .encyclopedia,
-  .shapes {
+  .shapes,
+  .contact-section {
     margin-left: 24px;
     margin-right: 24px;
   }
@@ -1618,6 +1764,20 @@ body.beginners-mode {
 
   .manufacturers-header h1 {
     font-size: 26px;
+  }
+
+  .contact-card {
+    max-width: none;
+    padding: 20px;
+  }
+
+  .contact-confirmation {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .contact-confirmation button {
+    width: 100%;
   }
 
   .manufacturers-header > p {
